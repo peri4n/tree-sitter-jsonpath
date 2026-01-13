@@ -1,0 +1,107 @@
+===
+Existence filter
+===
+
+$..book[?@.isbn]
+
+---
+
+(source_file
+  (path
+    (root)
+    (descendant_segment
+      (member_name))
+    (child_segment
+      (bracket_selection
+        (filter_selector
+          (path
+            (current)
+            (child_segment
+              (child_member
+                (member_name)))))))))
+
+===
+Comparison filter
+===
+
+$..book[?@.price < 10]
+
+---
+
+(source_file
+  (path
+    (root)
+    (descendant_segment
+      (member_name))
+    (child_segment
+      (bracket_selection
+        (filter_selector
+          (comparison_expression
+            (comparable
+              (path
+                (current)
+                (child_segment
+                  (child_member
+                    (member_name)))))
+            (comparable
+              (number))))))))
+
+===
+Logical OR in filter
+===
+$.a[?@<2 || @.b == "k"]
+
+---
+
+(source_file
+  (path
+    (root)
+    (child_segment
+      (child_member
+        (member_name)))
+    (child_segment
+      (bracket_selection
+        (filter_selector
+          (logical_or_expression
+            (comparison_expression
+              (comparable
+                (path
+                  (current)))
+              (comparable
+                (number)))
+            (comparison_expression
+              (comparable
+                (path
+                  (current)
+                  (child_segment
+                    (child_member
+                      (member_name)))))
+              (comparable
+                (string)))))))))
+
+===
+Function call in filter
+===
+$.a[?match(@.author, "[BR]ob")]
+
+---
+
+(source_file
+  (path
+    (root)
+    (child_segment
+      (child_member
+        (member_name)))
+    (child_segment
+      (bracket_selection
+        (filter_selector
+          (function_call
+            (function_name)
+            (function_argument
+              (path
+                (current)
+                (child_segment
+                  (child_member
+                    (member_name)))))
+            (function_argument
+              (string))))))))

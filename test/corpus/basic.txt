@@ -1,0 +1,53 @@
+===
+Root and child segments
+===
+
+$.store.book[0].title
+
+---
+(source_file
+  (path
+    (root)
+    (child_segment (child_member (member_name)))
+    (child_segment (child_member (member_name)))
+    (child_segment (bracket_selection (index_selector (integer))))
+    (child_segment (child_member (member_name)))))
+
+===
+Bracket names and wildcard
+===
+
+$['store']['book'][*]['author']
+
+---
+(source_file
+  (path
+    (root)
+    (child_segment (bracket_selection (name_selector (string))))
+    (child_segment (bracket_selection (name_selector (string))))
+    (child_segment (bracket_selection (wildcard)))
+    (child_segment (bracket_selection (name_selector (string))))))
+
+===
+Descendant shorthand
+===
+
+$..author
+
+---
+(source_file
+  (path
+    (root)
+    (descendant_segment (member_name))))
+
+===
+Descendant bracket wildcard
+===
+
+$..[*]
+
+---
+(source_file
+  (path
+    (root)
+    (descendant_segment (bracket_selection (wildcard)))))

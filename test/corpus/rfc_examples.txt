@@ -1,0 +1,223 @@
+===
+Authors of all books
+===
+$.store.book[*].author
+---
+
+(source_file
+  (path
+    (root)
+    (child_segment
+      (child_member
+        (member_name)))
+    (child_segment
+      (child_member
+        (member_name)))
+    (child_segment
+      (bracket_selection
+        (wildcard)))
+    (child_segment
+      (child_member
+        (member_name)))))
+
+===
+All authors
+===
+$..author
+---
+
+(source_file
+  (path
+    (root)
+    (descendant_segment
+      (member_name))))
+
+===
+All things in store
+===
+$.store.*
+---
+
+(source_file
+  (path
+    (root)
+    (child_segment
+      (child_member
+        (member_name)))
+    (child_segment
+      (child_wildcard))))
+
+===
+Prices of everything in store
+===
+$.store..price
+---
+
+(source_file
+  (path
+    (root)
+    (child_segment
+      (child_member
+        (member_name)))
+    (descendant_segment
+      (member_name))))
+
+===
+Third book
+===
+$..book[2]
+---
+
+(source_file
+  (path
+    (root)
+    (descendant_segment
+      (member_name))
+    (child_segment
+      (bracket_selection
+        (index_selector
+          (integer))))))
+
+===
+Third book's author
+===
+$..book[2].author
+---
+
+(source_file
+  (path
+    (root)
+    (descendant_segment
+      (member_name))
+    (child_segment
+      (bracket_selection
+        (index_selector
+          (integer))))
+    (child_segment
+      (child_member
+        (member_name)))))
+
+===
+Third book publisher (empty)
+===
+$..book[2].publisher
+---
+
+(source_file
+  (path
+    (root)
+    (descendant_segment
+      (member_name))
+    (child_segment
+      (bracket_selection
+        (index_selector
+          (integer))))
+    (child_segment
+      (child_member
+        (member_name)))))
+
+===
+Last book
+===
+$..book[-1]
+---
+
+(source_file
+  (path
+    (root)
+    (descendant_segment
+      (member_name))
+    (child_segment
+      (bracket_selection
+        (index_selector
+          (integer))))))
+
+===
+First two books
+===
+$..book[0,1]
+---
+
+(source_file
+  (path
+    (root)
+    (descendant_segment
+      (member_name))
+    (child_segment
+      (bracket_selection
+        (index_selector
+          (integer))
+        (index_selector
+          (integer))))))
+
+===
+First two books slice
+===
+$..book[:2]
+---
+
+(source_file
+  (path
+    (root)
+    (descendant_segment
+      (member_name))
+    (child_segment
+      (bracket_selection
+        (slice_selector
+          (integer))))))
+
+===
+Books with ISBN
+===
+$..book[?@.isbn]
+---
+
+(source_file
+  (path
+    (root)
+    (descendant_segment
+      (member_name))
+    (child_segment
+      (bracket_selection
+        (filter_selector
+          (path
+            (current)
+            (child_segment
+              (child_member
+                (member_name)))))))))
+
+===
+Books cheaper than 10
+===
+$..book[?@.price<10]
+---
+
+(source_file
+  (path
+    (root)
+    (descendant_segment
+      (member_name))
+    (child_segment
+      (bracket_selection
+        (filter_selector
+          (comparison_expression
+            (comparable
+              (path
+                (current)
+                (child_segment
+                  (child_member
+                    (member_name)))))
+            (comparable
+              (number))))))))
+
+===
+All member values/elements
+===
+$..*
+---
+
+(source_file
+  (path
+    (root)
+    (descendant_segment
+      (wildcard))))

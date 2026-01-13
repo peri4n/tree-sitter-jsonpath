@@ -1,0 +1,35 @@
+===
+Index selector
+===
+
+$..book[2]
+
+---
+
+(source_file
+  (path
+    (root)
+    (descendant_segment
+      (member_name))
+    (child_segment
+      (bracket_selection
+        (index_selector
+          (integer))))))
+
+===
+Slice with step
+===
+
+$[1:5:2]
+
+---
+
+(source_file
+  (path
+    (root)
+    (child_segment
+      (bracket_selection
+        (slice_selector
+          (integer)
+          (integer)
+          (integer))))))

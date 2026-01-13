@@ -1,0 +1,248 @@
+===
+null: object value
+===
+$.a
+---
+
+(source_file
+  (path
+    (root)
+    (child_segment
+      (child_member
+        (member_name)))))
+
+===
+null: used as array
+===
+$.a[0]
+---
+
+(source_file
+  (path
+    (root)
+    (child_segment
+      (child_member
+        (member_name)))
+    (child_segment
+      (bracket_selection
+        (index_selector
+          (integer))))))
+
+===
+null: used as object
+===
+$.a.d
+---
+
+(source_file
+  (path
+    (root)
+    (child_segment
+      (child_member
+        (member_name)))
+    (child_segment
+      (child_member
+        (member_name)))))
+
+===
+null: array value
+===
+$.b[0]
+---
+
+(source_file
+  (path
+    (root)
+    (child_segment
+      (child_member
+        (member_name)))
+    (child_segment
+      (bracket_selection
+        (index_selector
+          (integer))))))
+
+===
+null: array value wildcard
+===
+$.b[*]
+---
+
+(source_file
+  (path
+    (root)
+    (child_segment
+      (child_member
+        (member_name)))
+    (child_segment
+      (bracket_selection
+        (wildcard)))))
+
+===
+null: existence filter
+===
+$.b[?@]
+---
+
+(source_file
+  (path
+    (root)
+    (child_segment
+      (child_member
+        (member_name)))
+    (child_segment
+      (bracket_selection
+        (filter_selector
+          (path
+            (current)))))))
+
+===
+null: comparison filter
+===
+$.b[?@==null]
+---
+
+(source_file
+  (path
+    (root)
+    (child_segment
+      (child_member
+        (member_name)))
+    (child_segment
+      (bracket_selection
+        (filter_selector
+          (comparison_expression
+            (comparable
+              (path
+                (current)))
+            (comparable
+              (null))))))))
+
+===
+null: comparison with missing
+===
+$.c[?@.d==null]
+---
+
+(source_file
+  (path
+    (root)
+    (child_segment
+      (child_member
+        (member_name)))
+    (child_segment
+      (bracket_selection
+        (filter_selector
+          (comparison_expression
+            (comparable
+              (path
+                (current)
+                (child_segment
+                  (child_member
+                    (member_name)))))
+            (comparable
+              (null))))))))
+
+===
+null: member name string 'null'
+===
+$.null
+---
+
+(source_file
+  (path
+    (root)
+    (child_segment
+      (child_member
+        (member_name)))))
+
+===
+Normalized Path: object value
+===
+$['a']
+---
+
+(source_file
+  (path
+    (root)
+    (child_segment
+      (bracket_selection
+        (name_selector
+          (string))))))
+
+===
+Normalized Path: array index
+===
+$[1]
+---
+
+(source_file
+  (path
+    (root)
+    (child_segment
+      (bracket_selection
+        (index_selector
+          (integer))))))
+
+===
+Normalized Path: negative index example
+===
+$[2]
+---
+
+(source_file
+  (path
+    (root)
+    (child_segment
+      (bracket_selection
+        (index_selector
+          (integer))))))
+
+===
+Normalized Path: nested structure
+===
+$['a']['b'][1]
+---
+
+(source_file
+  (path
+    (root)
+    (child_segment
+      (bracket_selection
+        (name_selector
+          (string))))
+    (child_segment
+      (bracket_selection
+        (name_selector
+          (string))))
+    (child_segment
+      (bracket_selection
+        (index_selector
+          (integer))))))
+
+===
+Normalized Path: unicode escape
+===
+$['\u000b']
+---
+
+(source_file
+  (path
+    (root)
+    (child_segment
+      (bracket_selection
+        (name_selector
+          (string))))))
+
+===
+Normalized Path: unicode character
+===
+$['a']
+---
+
+(source_file
+  (path
+    (root)
+    (child_segment
+      (bracket_selection
+        (name_selector
+          (string))))))
